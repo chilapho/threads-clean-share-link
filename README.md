@@ -16,6 +16,14 @@ A Tampermonkey userscript that resolves shortened Threads share links copied via
 3. Strips `xmt` and `slof` query parameters from the resolved URL.
 4. Writes the clean post URL to the clipboard via `GM_setClipboard` and caches resolved links in memory so re-copies are instant.
 
+## Android App (Share Sheet)
+
+For the native Threads Android app, download `threads-clean-share-link.apk` from [GitHub Releases](https://github.com/chilapho/threads-clean-share-link/releases/latest) and install it.
+
+1. In the Threads app, tap **Share → More / Share via… → Clean Threads Link**.
+2. The app resolves the `/share/` redirect in the background, strips `xmt` and `slof`, copies the clean URL to your clipboard, and shows a brief toast.
+3. You can also open **Clean Threads Link** directly and tap **Clean Link from Clipboard** to clean a Threads link already in your clipboard.
+
 ## License
 
 [MIT](LICENSE)
