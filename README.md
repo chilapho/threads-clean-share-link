@@ -24,6 +24,30 @@ For the native Threads Android app, download `threads-clean-share-link.apk` from
 2. The app resolves the `/share/` redirect in the background, strips `xmt` and `slof`, copies the clean URL to your clipboard, and shows a brief toast.
 3. You can also open **Clean Threads Link** directly and tap **Clean Link from Clipboard** to clean a Threads link already in your clipboard.
 
+### Building from source
+
+**Prerequisites:**
+- JDK 17
+- Android SDK (API 35, with `ANDROID_HOME` configured)
+- Gradle 8.10+ (or Android Studio)
+
+Run unit tests and build the debug APK:
+
+```bash
+cd android
+gradle testDebugUnitTest assembleDebug
+```
+
+The built APK will be at `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+To install it directly on a connected device via ADB:
+
+```bash
+adb install android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+**CI builds:** Pushing to `main` builds and uploads the APK as a GitHub Actions artifact via `.github/workflows/android-build.yml`. Pushing a `v*` tag also publishes a GitHub Release with `threads-clean-share-link.apk` attached.
+
 ## License
 
 [MIT](LICENSE)
