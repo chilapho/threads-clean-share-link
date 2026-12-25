@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Threads - Clean Copied Share Link
 // @namespace    https://github.com/chilapho/threads-clean-share-link
-// @version      1.0.0
+// @version      1.0.1
 // @description  Resolves Threads /share/ links copied from the share menu, removes the xmt parameter, and copies the clean post URL.
 // @author       chilapho
 // @license      MIT
@@ -103,10 +103,23 @@
         return null;
     }
 
+    const NAVIGATE_HEADERS = {
+        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Sec-Fetch-Dest': 'document',
+        'Sec-Fetch-Mode': 'navigate',
+        'Sec-Fetch-Site': 'none',
+        'Sec-Fetch-User': '?1',
+        'Upgrade-Insecure-Requests': '1',
+    };
+
     function gmRequest(details) {
         return new Promise((resolve, reject) => {
             GM_xmlhttpRequest({
                 ...details,
+                headers: {
+                    ...NAVIGATE_HEADERS,
+                    ...(details.headers || {}),
+                },
                 onload: resolve,
                 onerror: reject,
                 ontimeout: reject,

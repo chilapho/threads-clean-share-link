@@ -41,6 +41,17 @@ object ThreadsUrlCleaner {
     private const val MOBILE_CHROME_UA =
         "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
 
+    internal val NAVIGATE_HEADERS = mapOf(
+        "User-Agent" to MOBILE_CHROME_UA,
+        "Accept" to "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language" to "en-US,en;q=0.9",
+        "Sec-Fetch-Dest" to "document",
+        "Sec-Fetch-Mode" to "navigate",
+        "Sec-Fetch-Site" to "none",
+        "Sec-Fetch-User" to "?1",
+        "Upgrade-Insecure-Requests" to "1"
+    )
+
     enum class Status {
         CLEANED,
         ALREADY_CLEAN,
@@ -189,9 +200,9 @@ object ThreadsUrlCleaner {
                     connectTimeout = CONNECT_TIMEOUT_MS
                     readTimeout = READ_TIMEOUT_MS
                     requestMethod = "GET"
-                    setRequestProperty("User-Agent", MOBILE_CHROME_UA)
-                    setRequestProperty("Accept", "text/html,application/xhtml+xml")
-                    setRequestProperty("Accept-Language", "en-US,en;q=0.9")
+                    for ((key, value) in NAVIGATE_HEADERS) {
+                        setRequestProperty(key, value)
+                    }
                 }
 
                 try {

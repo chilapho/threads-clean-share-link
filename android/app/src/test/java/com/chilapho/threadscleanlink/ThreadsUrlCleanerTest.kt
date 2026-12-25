@@ -91,4 +91,14 @@ class ThreadsUrlCleanerTest {
             ThreadsUrlCleaner.extractUrlFromHtml(refreshHtml)
         )
     }
+
+    @Test
+    fun navigateHeaders_includeSecFetchNavigationHeaders() {
+        val headers = ThreadsUrlCleaner.NAVIGATE_HEADERS
+        assertEquals("document", headers["Sec-Fetch-Dest"])
+        assertEquals("navigate", headers["Sec-Fetch-Mode"])
+        assertEquals("none", headers["Sec-Fetch-Site"])
+        assertEquals("?1", headers["Sec-Fetch-User"])
+        assertEquals("1", headers["Upgrade-Insecure-Requests"])
+    }
 }
